@@ -1,12 +1,6 @@
 
-variable "instance_name" {
-  description = "Value of the EC2 instance's Name tag."
+variable "container_image" {
+  description = "Image URI used by the MiniStack ECS task."
   type        = string
-  default     = "ministack-demo"
-}
-
-variable "instance_type" {
-  description = "The EC2 instance's type."
-  type        = string
-  default     = "t2.micro"
+  default     = "localhost:4566/s3-item-watcher:local"
 }
