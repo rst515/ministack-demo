@@ -60,12 +60,3 @@ provider "aws" {
     wafv2           = "http://localhost:4566"
   }
 }
-
-resource "aws_s3_bucket" "example" {
-  bucket = "my-tf-test-bucket"
-
-  tags = {
-    Name        = "My Tf bucket"
-    Environment = "Local"
-  }
-}

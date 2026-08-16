@@ -20,11 +20,8 @@ export AWS_ACCESS_KEY_ID="test"
 export AWS_SECRET_ACCESS_KEY="test"
 export AWS_DEFAULT_REGION="$AWS_REGION"
 
-purple echo "Stopping Stackport to free host port 8080 for the ECS task..."
-docker compose -p "$COMPOSE_PROJECT" stop stackport >/dev/null || true
-
 purple echo "Starting MiniStack with Docker-backed ECS support..."
-docker compose -p "$COMPOSE_PROJECT" up -d ministack
+docker compose -p "$COMPOSE_PROJECT" up -d
 
 purple echo "Waiting for MiniStack..."
 for _ in {1..30}; do
@@ -78,4 +75,14 @@ fi
 
 echo "$health_response"
 dk_green echo "Deployment complete. List discovered objects at http://localhost:8080/items"
-curl http://localhost:8080/items
+curl -s http://localhost:8080/items | jq
+
+# Add other objects with
+#AWS_REQUEST_CHECKSUM_CALCULATION=when_required \
+#AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test \
+#aws s3api put-object \
+#  --bucket my-tf-test-bucket \
+#  --key my-file.txt \
+#  --body ./my-file.txt \
+#  --endpoint-url http://localhost:4566 \
+#  --region eu-west-2

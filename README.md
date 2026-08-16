@@ -19,8 +19,8 @@ The Stackport UI can be used for monitoring the resources created.
 Run ministack with stackport using docker compose:
 ```bash
 docker compose up -d
-# Open http://localhost:8080
 ```
+The StackPort UI is available at http://localhost:8081
 
 Health check - make sure the ministack services are available
 ```bash
@@ -40,7 +40,6 @@ Configure credentials
 export AWS_ACCESS_KEY_ID=test
 export AWS_SECRET_ACCESS_KEY=test
 export AWS_DEFAULT_REGION=eu-west-2
-
 # Confirm
 aws configure list
 
@@ -134,3 +133,17 @@ Docker, Terraform, and the AWS CLI:
 The task API is then available at `http://localhost:8080/items`. The script
 stops the optional Stackport container first because the task uses host port
 `8080`.
+
+## S3 operations
+For some operations, such as s3 put-object, the AWS CLI defaults to the CRC64NVME checksum algorithm, which the MiniStack build doesn’t support. Explicitly set --checksum-algorithm SHA256 or tell the CLI to add request checksums only when the service requires them with:
+```bash
+export AWS_REQUEST_CHECKSUM_CALCULATION=when_required
+```
+Put object
+```bash
+aws s3api put-object \
+  --bucket my-tf-test-bucket \
+  --key empty-object.txt \
+  --endpoint-url http://localhost:4566 \
+  --region eu-west-2
+```
